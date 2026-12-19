@@ -1,0 +1,14 @@
+services:
+  opencbt:
+    image: opencbt:latest
+    build: .
+    container_name: opencbt
+    restart: unless-stopped
+    environment:
+      HOST: 0.0.0.0
+      PORT: 4321
+      STUDY_DATA_DIR: /app/data
+    ports:
+      - "127.0.0.1:4321:4321"
+    volumes:
+      - ./data:/app/data
